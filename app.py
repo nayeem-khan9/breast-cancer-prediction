@@ -92,6 +92,246 @@ if "prediction_history" not in st.session_state:
 if "confirm_clear_history" not in st.session_state:
     st.session_state.confirm_clear_history = False
 
+# Theme preference (persists during the current session)
+if "app_theme" not in st.session_state:
+    st.session_state.app_theme = "Light"
+
+
+# =====================================================
+# THEME SETTINGS
+# =====================================================
+
+st.sidebar.subheader("🎨 Appearance")
+
+theme = st.sidebar.radio(
+    "Choose Theme",
+    ["Light", "Dark"],
+    horizontal=True,
+    key="app_theme"
+)
+
+if theme == "Dark":
+    theme_css = """
+    <style>
+        :root {
+            --background-color: #111827 !important;
+            --secondary-background-color: #1F2937 !important;
+            --text-color: #F3F4F6 !important;
+            --primary-color: #60A5FA !important;
+        }
+
+        .stApp,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"] {
+            background-color: #111827 !important;
+            color: #F3F4F6 !important;
+        }
+
+        [data-testid="stSidebar"] {
+            background-color: #1F2937 !important;
+        }
+
+        [data-testid="stSidebar"] * {
+            color: #F3F4F6;
+        }
+
+        .stMarkdown, .stText, label, p, li,
+        h1, h2, h3, h4, h5, h6,
+        [data-testid="stCaptionContainer"] {
+            color: #F3F4F6;
+        }
+
+        input, textarea, [data-baseweb="select"] > div {
+            background-color: #273449 !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            border-color: #52647D !important;
+        }
+
+        div[data-testid="stNumberInput"] input {
+            background-color: #273449 !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            border: 1px solid #52647D !important;
+        }
+
+        button[kind="primary"],
+        div[data-testid="stFormSubmitButton"] button {
+            background-color: #2563EB !important;
+            color: #FFFFFF !important;
+            border-color: #2563EB !important;
+        }
+
+        [data-testid="stDataFrame"],
+        [data-testid="stTable"] {
+            background-color: #1F2937 !important;
+        }
+
+        hr {
+            border-color: #475569 !important;
+        }
+    </style>
+    """
+
+else:
+    theme_css = """
+    <style>
+        :root {
+            --background-color: #FFFFFF !important;
+            --secondary-background-color: #F3F6FA !important;
+            --text-color: #202938 !important;
+            --primary-color: #2878C8 !important;
+        }
+
+        /* Main page and sidebar backgrounds */
+        .stApp,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"] {
+            background-color: #FFFFFF !important;
+            color: #202938 !important;
+        }
+
+        [data-testid="stSidebar"] {
+            background-color: #F1F5F9 !important;
+        }
+
+        /* Main page text */
+        [data-testid="stAppViewContainer"] h1,
+        [data-testid="stAppViewContainer"] h2,
+        [data-testid="stAppViewContainer"] h3,
+        [data-testid="stAppViewContainer"] h4,
+        [data-testid="stAppViewContainer"] h5,
+        [data-testid="stAppViewContainer"] h6,
+        [data-testid="stAppViewContainer"] p,
+        [data-testid="stAppViewContainer"] li,
+        [data-testid="stAppViewContainer"] label,
+        [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
+        [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"],
+        [data-testid="stAppViewContainer"] [data-testid="stMetricLabel"],
+        [data-testid="stAppViewContainer"] [data-testid="stMetricValue"],
+        [data-testid="stAppViewContainer"] [data-testid="stMetricDelta"] {
+            color: #202938 !important;
+            -webkit-text-fill-color: #202938 !important;
+        }
+
+        /* Sidebar text */
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] span,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+            color: #202938 !important;
+            -webkit-text-fill-color: #202938 !important;
+        }
+
+        /* Prediction Form Container */
+        div[data-testid="stForm"] {
+            background-color: #F8FAFC !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 12px !important;
+            padding: 24px !important;
+        }
+
+        /* Input fields */
+        div[data-testid="stNumberInput"] input,
+        input,
+        textarea {
+            background-color: #F0F6FF !important;
+            color: #172B4D !important;
+            -webkit-text-fill-color: #172B4D !important;
+            border: 1px solid #8FB3D9 !important;
+        }
+
+        /* Number Input Plus and Minus Buttons */
+        div[data-testid="stNumberInput"] button {
+            background-color: #E2EAF4 !important;
+            color: #17365D !important;
+            border-color: #8FB3D9 !important;
+        }
+
+        div[data-testid="stNumberInput"] button svg {
+            color: #17365D !important;
+            fill: #17365D !important;
+            stroke: #17365D !important;
+        }
+
+        div[data-testid="stNumberInput"] button:hover {
+            background-color: #C9DDF0 !important;
+            color: #17365D !important;
+        }
+
+        div[data-testid="stNumberInput"] button:disabled {
+            opacity: 0.6 !important;
+            color: #64748B !important;
+        }
+
+        /* Select boxes */
+        [data-baseweb="select"] > div {
+            background-color: #FFFFFF !important;
+            color: #172B4D !important;
+            border-color: #B8C7D9 !important;
+        }
+
+        [data-baseweb="select"] *,
+        [role="listbox"] *,
+        [role="option"] {
+            color: #172B4D !important;
+            -webkit-text-fill-color: #172B4D !important;
+        }
+
+        /* Buttons */
+        [data-testid="stAppViewContainer"] button {
+            color: #172B4D !important;
+        }
+
+        [data-testid="stAppViewContainer"] button[kind="primary"],
+        [data-testid="stAppViewContainer"] div[data-testid="stFormSubmitButton"] button {
+            background-color: #2878C8 !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            border-color: #2878C8 !important;
+        }
+
+        /* Data tables */
+        [data-testid="stDataFrame"],
+        [data-testid="stTable"] {
+            background-color: #FFFFFF !important;
+            color: #202938 !important;
+        }
+
+        [data-testid="stDataFrame"] *,
+        [data-testid="stTable"] *,
+        [role="grid"] *,
+        [role="table"] * {
+            color: #202938 !important;
+            -webkit-text-fill-color: #202938 !important;
+        }
+
+        /* Alerts */
+        [data-testid="stAlert"] p,
+        [data-testid="stAlert"] span {
+            color: #202938 !important;
+            -webkit-text-fill-color: #202938 !important;
+        }
+
+        hr {
+            border-color: #D1D9E2 !important;
+        }
+        
+        
+        /* Light Theme Header Background */
+        [data-testid="stHeader"] {
+            background-color: #F1F5F9 !important;
+        }
+        
+    </style>
+    """
+
+
+st.markdown(theme_css, unsafe_allow_html=True)
+
 
 # =====================================================
 # SIDEBAR NAVIGATION
@@ -742,7 +982,28 @@ elif page == "Model Comparison":
 
     st.subheader("📋 Model Performance Table")
 
-    st.dataframe(
+    # Row-wise color styling
+    def style_performance_rows(row):
+
+        if row.name == 0:
+            background = "#EAF3FB"
+
+        elif row.name == 1:
+            background = "#C9DDF0"
+
+        else:
+            background = "#EAF3FB"
+
+        return [
+            (
+                "background-color: #000000; color: #FFFFFF; font-weight: bold;"
+                if col == "Model"
+                else f"background-color: {background}; color: #202938;"
+            )
+            for col in row.index
+        ]
+
+    styled_table = (
         comparison_df.style
         .format({
             "Accuracy": "{:.2f}%",
@@ -750,15 +1011,33 @@ elif page == "Model Comparison":
             "Recall": "{:.2f}%",
             "F1-Score": "{:.2f}%"
         })
-        .background_gradient(
-            cmap="Blues",
-            subset=[
-                "Accuracy",
-                "Precision",
-                "Recall",
-                "F1-Score"
-            ]
-        ),
+        .apply(
+            style_performance_rows,
+            axis=1
+        )
+        .set_table_styles([
+            {
+                "selector": "th",
+                "props": [
+                    ("background-color", "#DCE8F5"),
+                    ("color", "#17365D"),
+                    ("font-weight", "bold"),
+                    ("text-align", "center"),
+                    ("padding", "12px")
+                ]
+            },
+            {
+                "selector": "td",
+                "props": [
+                    ("padding", "12px"),
+                    ("border", "1px solid #D1DCE8")
+                ]
+            }
+        ])
+    )
+
+    st.dataframe(
+        styled_table,
         use_container_width=True,
         hide_index=True
     )
@@ -889,8 +1168,8 @@ elif page == "Model Evaluation":
 
         else:
 
-            color = "#174477"
-            text_color = "#FFFFFF"
+            color = "#C9DDF0"
+            text_color = "#17365D"
 
         return [
             f"background-color: {color}; color: {text_color}"
