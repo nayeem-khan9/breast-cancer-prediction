@@ -1,7 +1,9 @@
+
 import streamlit as st
 
 from components.theme import apply_theme
 from ml.predict import load_datasets, load_models
+from pages.batch_prediction import render_batch_prediction
 from pages.comparison import render_comparison
 from pages.evaluation import render_evaluation
 from pages.history import render_history
@@ -44,6 +46,7 @@ page = st.sidebar.radio(
     [
         "Home",
         "Prediction",
+        "Batch Prediction",
         "Model Comparison",
         "Model Evaluation",
         "Prediction History",
@@ -55,11 +58,18 @@ full_data, test_data = cached_datasets()
 
 if page == "Home":
     render_home(full_data, test_data, trained_models)
+
 elif page == "Prediction":
     render_prediction(full_data, trained_models)
+
+elif page == "Batch Prediction":
+    render_batch_prediction(full_data, trained_models)
+
 elif page == "Model Comparison":
     render_comparison(test_data, trained_models)
+
 elif page == "Model Evaluation":
     render_evaluation(test_data, trained_models)
+
 elif page == "Prediction History":
     render_history()
