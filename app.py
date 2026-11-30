@@ -381,6 +381,40 @@ else:
         }
 
         
+        
+        /* Force Dark Color on All Right Header Toolbar Icons */
+
+        [data-testid="stToolbar"],
+        [data-testid="stToolbarActions"] {
+            opacity: 1 !important;
+        }
+
+        [data-testid="stToolbar"] *,
+        [data-testid="stToolbarActions"] * {
+            color: #172B4D !important;
+            -webkit-text-fill-color: #172B4D !important;
+            opacity: 1 !important;
+        }
+
+        /* Toolbar SVG Icons */
+        [data-testid="stToolbar"] svg,
+        [data-testid="stToolbarActions"] svg {
+            color: #172B4D !important;
+            fill: #172B4D !important;
+            stroke: #172B4D !important;
+            filter: brightness(0) !important;
+            opacity: 1 !important;
+        }
+
+        /* Toolbar Buttons */
+        [data-testid="stToolbar"] button,
+        [data-testid="stToolbarActions"] button {
+            color: #172B4D !important;
+            background-color: transparent !important;
+            opacity: 1 !important;
+        }
+
+        
     </style>
     """
 
