@@ -321,10 +321,53 @@ else:
         }
         
         
+
         /* Light Theme Header Background */
         [data-testid="stHeader"] {
             background-color: #F1F5F9 !important;
         }
+
+        /* Sidebar Expand / Collapse Arrow */
+        [data-testid="stSidebarCollapsedControl"] button,
+        [data-testid="stSidebarCollapseButton"],
+        [data-testid="stHeader"] button {
+            color: #172B4D !important;
+            opacity: 1 !important;
+        }
+
+        /* Header Icons - Share, Menu and Other Actions */
+        [data-testid="stHeader"] button svg,
+        [data-testid="stToolbar"] button svg,
+        [data-testid="stSidebarCollapsedControl"] svg {
+            color: #172B4D !important;
+            fill: #172B4D !important;
+            stroke: #172B4D !important;
+            opacity: 1 !important;
+        }
+
+        /* Header Icon Paths */
+        [data-testid="stHeader"] button svg path,
+        [data-testid="stToolbar"] button svg path,
+        [data-testid="stSidebarCollapsedControl"] svg path {
+            fill: currentColor !important;
+            stroke: currentColor !important;
+        }
+
+        /* Header Button Hover Effect */
+        [data-testid="stHeader"] button:hover,
+        [data-testid="stToolbar"] button:hover {
+            background-color: #DCE6F0 !important;
+            color: #172B4D !important;
+            opacity: 1 !important;
+        }
+
+        /* Keep Header Icons Visible */
+        [data-testid="stHeader"] button:focus,
+        [data-testid="stToolbar"] button:focus {
+            color: #172B4D !important;
+            outline-color: #2878C8 !important;
+        }
+
         
     </style>
     """
