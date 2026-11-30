@@ -6,6 +6,7 @@ from ml.predict import load_datasets, load_models
 from pages.batch_prediction import render_batch_prediction
 from pages.comparison import render_comparison
 from pages.evaluation import render_evaluation
+from pages.explainability import render_explainability
 from pages.history import render_history
 from pages.home import render_home
 from pages.prediction import render_prediction
@@ -47,6 +48,7 @@ page = st.sidebar.radio(
         "Home",
         "Prediction",
         "Batch Prediction",
+        "Explainable AI",
         "Model Comparison",
         "Model Evaluation",
         "Prediction History",
@@ -64,6 +66,9 @@ elif page == "Prediction":
 
 elif page == "Batch Prediction":
     render_batch_prediction(full_data, trained_models)
+
+elif page == "Explainable AI":
+    render_explainability(full_data, trained_models)
 
 elif page == "Model Comparison":
     render_comparison(test_data, trained_models)
