@@ -321,99 +321,10 @@ else:
         }
         
         
-
-        /* =========================================
-        LIGHT THEME - STREAMLIT HEADER ICON FIX
-        ========================================= */
-
-        /* Header Background */
+        /* Light Theme Header Background */
         [data-testid="stHeader"] {
             background-color: #F1F5F9 !important;
         }
-
-        /* Header Buttons */
-        [data-testid="stHeader"] button,
-        [data-testid="stToolbar"] button,
-        [data-testid="stSidebarCollapsedControl"] button {
-            color: #172B4D !important;
-            opacity: 1 !important;
-        }
-
-        /* Material Icons */
-        [data-testid="stHeader"] [data-testid="stIconMaterial"],
-        [data-testid="stToolbar"] [data-testid="stIconMaterial"],
-        [data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"] {
-            color: #172B4D !important;
-            -webkit-text-fill-color: #172B4D !important;
-            opacity: 1 !important;
-        }
-
-        /* SVG Icons */
-        [data-testid="stHeader"] svg,
-        [data-testid="stToolbar"] svg,
-        [data-testid="stSidebarCollapsedControl"] svg {
-            color: #172B4D !important;
-            fill: #172B4D !important;
-            stroke: #172B4D !important;
-            opacity: 1 !important;
-            filter: brightness(0) saturate(100%) !important;
-        }
-
-        /* SVG Paths */
-        [data-testid="stHeader"] svg path,
-        [data-testid="stToolbar"] svg path,
-        [data-testid="stSidebarCollapsedControl"] svg path {
-            stroke: #172B4D !important;
-        }
-
-        /* Header Hover */
-        [data-testid="stHeader"] button:hover,
-        [data-testid="stToolbar"] button:hover,
-        [data-testid="stSidebarCollapsedControl"] button:hover {
-            background-color: #DCE6F0 !important;
-            opacity: 1 !important;
-        }
-
-        /* Sidebar Arrow Button */
-        [data-testid="stSidebarCollapsedControl"] {
-            opacity: 1 !important;
-            color: #172B4D !important;
-        }
-
-        
-        
-        /* Force Dark Color on All Right Header Toolbar Icons */
-
-        [data-testid="stToolbar"],
-        [data-testid="stToolbarActions"] {
-            opacity: 1 !important;
-        }
-
-        [data-testid="stToolbar"] *,
-        [data-testid="stToolbarActions"] * {
-            color: #172B4D !important;
-            -webkit-text-fill-color: #172B4D !important;
-            opacity: 1 !important;
-        }
-
-        /* Toolbar SVG Icons */
-        [data-testid="stToolbar"] svg,
-        [data-testid="stToolbarActions"] svg {
-            color: #172B4D !important;
-            fill: #172B4D !important;
-            stroke: #172B4D !important;
-            filter: brightness(0) !important;
-            opacity: 1 !important;
-        }
-
-        /* Toolbar Buttons */
-        [data-testid="stToolbar"] button,
-        [data-testid="stToolbarActions"] button {
-            color: #172B4D !important;
-            background-color: transparent !important;
-            opacity: 1 !important;
-        }
-
         
     </style>
     """
