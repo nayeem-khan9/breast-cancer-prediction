@@ -326,6 +326,14 @@ else:
             background-color: #F1F5F9 !important;
         }
         
+        
+        /* Sidebar Expand Arrow - Black */
+        [data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"] {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+        
+        
     </style>
     """
 
