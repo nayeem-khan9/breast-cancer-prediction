@@ -22,3 +22,10 @@ env/
 
 # Cache
 .cache/
+
+# Temporary files
+*.backup
+.pytest_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
