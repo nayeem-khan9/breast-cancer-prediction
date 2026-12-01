@@ -1,15 +1,18 @@
-
 # 🩺 Breast Cancer Prediction System
 
-An interactive Machine Learning application for classifying breast tumors as **Malignant** or **Benign** using diagnostic measurements.
+An interactive Machine Learning application that classifies breast tumors as **Malignant** or **Benign** using diagnostic measurements.
 
-Built with Python, Scikit-learn, and Streamlit.
+Built with Python, Scikit-learn, SHAP, and Streamlit.
+
+## 🚀 Live Demo
+
+[Open Breast Cancer Prediction System](https://breast-cancer-prediction-nayeem.streamlit.app/)
 
 ## 📌 Project Overview
 
-This academic Machine Learning project explores, trains, evaluates, and compares three classification algorithms using the Wisconsin Breast Cancer Diagnostic Dataset.
+This academic Machine Learning project uses the Wisconsin Breast Cancer Diagnostic Dataset to train, evaluate, and compare classification models.
 
-The application provides an interactive interface for making predictions and understanding model performance through multiple evaluation metrics and visualizations.
+The application combines individual predictions, batch CSV processing, explainable AI, model evaluation, and prediction history in one interface.
 
 ## 📊 Dataset
 
@@ -27,13 +30,13 @@ The dataset is divided into training and testing sets using a stratified 80/20 s
 
 ## 🤖 Machine Learning Models
 
-Three classification pipelines are implemented:
+Three classification algorithms are implemented:
 
 - Logistic Regression
 - K-Nearest Neighbors (KNN)
 - Random Forest
 
-StandardScaler is included in the Logistic Regression and KNN pipelines. Random Forest uses unscaled features.
+StandardScaler is used in the Logistic Regression and KNN pipelines. Random Forest uses unscaled features.
 
 ### Held-out Test Performance
 
@@ -47,36 +50,44 @@ Logistic Regression is the default prediction model.
 
 ## ✨ Application Features
 
-### Interactive Dashboard
-- Dataset and model overview
-- Light and Dark themes
+The application includes seven pages:
 
-### Breast Cancer Prediction
-- 30 diagnostic feature inputs
+### 1. Home
+- Project and dataset overview
+- Model information
+- Application dashboard
+
+### 2. Prediction
+- 30 diagnostic measurement inputs
 - Model selection
-- Input validation
-- Predicted classification
+- Tumor classification
 - Class probabilities and prediction confidence
 
-### Model Comparison
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Malignant Recall
-- Specificity
-- ROC-AUC
-- Brier Score
-- False Negatives
+### 3. Batch Prediction
+- Upload CSV files containing multiple samples
+- Validate input columns and values
+- Generate predictions for multiple records
 
-### Model Evaluation
-- Confusion Matrix
-- Classification Report
-- Model Calibration Curve
+### 4. Explainable AI
+- SHAP-based model explanations
+- Individual prediction explanations
+- Global feature importance
+- Mean absolute SHAP values
 
-### Prediction History
-- Prediction records
-- Filter by model and prediction class
+### 5. Model Comparison
+- Compare the three trained models
+- Accuracy, precision, recall, and F1-score
+- Malignant recall and specificity
+- ROC-AUC and Brier score
+
+### 6. Model Evaluation
+- Confusion matrix
+- Classification report
+- Model calibration curve
+
+### 7. Prediction History
+- View recorded predictions
+- Filter prediction records
 - Download filtered history as CSV
 - Clear prediction history
 
@@ -84,11 +95,11 @@ Logistic Regression is the default prediction model.
 
 ### Cross-Validation
 - Stratified 5-Fold Cross-Validation
-- Consistent evaluation across different data folds
+- Evaluate model performance across multiple folds
 
 ### Hyperparameter Tuning
 - GridSearchCV
-- Separate parameter grids for all three models
+- Separate parameter grids for three models
 - Model selection based on malignant recall
 
 ### Probability Evaluation
@@ -96,25 +107,26 @@ Logistic Regression is the default prediction model.
 - Brier Score
 - Calibration Curve
 
-The final test set remains separate from the hyperparameter tuning process.
+The held-out test set remains separate from the hyperparameter tuning process.
 
 ## 🧪 Automated Testing
 
-The project includes automated tests using Pytest.
+The project includes 27 automated tests using Pytest.
 
-Tests cover:
+Test coverage includes:
 - Model pipeline configuration
-- Model prediction
-- Input validation
+- Prediction functionality
+- Batch prediction and input validation
 - Evaluation metrics
-- Calibration data
+- SHAP explanations
 - Hyperparameter tuning
-- Saved model consistency
 
 Run the tests:
 
 ```bash
 pytest -v
+
+
 ```
 
 ## 🛠️ Technologies Used
@@ -124,73 +136,20 @@ pytest -v
 - NumPy
 - Scikit-learn
 - Streamlit
+- SHAP
 - Matplotlib
 - Seaborn
 - Joblib
 - Jupyter Notebook
 - Pytest
 
-## 📂 Project Structure
-
-```text
-breast-cancer-prediction/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── pytest.ini
-├── breast_cancer_analysis.ipynb
-│
-├── components/
-│   └── theme.py
-│
-├── pages/
-│   ├── home.py
-│   ├── prediction.py
-│   ├── comparison.py
-│   ├── evaluation.py
-│   └── history.py
-│
-├── ml/
-│   ├── config.py
-│   ├── pipelines.py
-│   ├── predict.py
-│   ├── evaluate.py
-│   └── tuning.py
-│
-├── tests/
-│   ├── test_evaluate.py
-│   ├── test_pipelines.py
-│   ├── test_predict.py
-│   └── test_tuning.py
-│
-├── data/
-│   ├── breast_cancer.csv
-│   └── test_data.csv
-│
-└── models/
-    ├── logistic_model.pkl
-    ├── knn_model.pkl
-    └── random_forest_model.pkl
-```
-
 ## ⚙️ Installation
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
-git clone git@github.com:nayeem-khan9/breast-cancer-prediction.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
+git clone https://github.com/nayeem-khan9/breast-cancer-prediction.git
 cd breast-cancer-prediction
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
@@ -200,11 +159,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## 🧪 Run Automated Tests
-
-```bash
-pytest -v
-```
 
 ## 📓 Jupyter Notebook
 
@@ -212,7 +166,7 @@ The `breast_cancer_analysis.ipynb` notebook contains the exploratory data analys
 
 ## ⚠️ Disclaimer
 
-This application is developed strictly for educational and academic purposes. Its predictions and probability estimates are not medical diagnoses and must not be used as a substitute for professional medical advice.
+This application is developed strictly for educational and academic purposes. Its predictions are not medical diagnoses and must not replace professional medical advice.
 
 ---
 
