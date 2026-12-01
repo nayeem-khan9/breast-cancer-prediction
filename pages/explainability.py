@@ -131,20 +131,37 @@ def render_explainability(full_data, trained_models):
         "blue indicates a negative contribution toward Benign."
     )
 
-    figure = plt.figure(figsize=(11, 7))
-
     shap.plots.waterfall(
         explanation[0],
         max_display=15,
         show=False,
     )
 
-    st.pyplot(
-        plt.gcf(),
-        use_container_width=True,
+    figure = plt.gcf()
+    figure.set_size_inches(12, 8)
+    figure.patch.set_facecolor("#FFFFFF")
+
+    axis = figure.axes[0]
+    axis.set_facecolor("#FFFFFF")
+    axis.tick_params(axis="both", labelsize=8)
+
+    for label in axis.get_yticklabels():
+        label.set_fontsize(8)
+
+    for label in axis.get_xticklabels():
+        label.set_fontsize(8)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+
+    figure.suptitle(
+        "Individual Prediction — SHAP Waterfall",
+        fontsize=15,
+        fontweight="bold",
+        color="#1E293B",
     )
 
-    plt.close(plt.gcf())
+    st.pyplot(figure, use_container_width=True)
+    plt.close(figure)
 
     st.warning(
         "SHAP explains the model's output, not a medical condition. "
