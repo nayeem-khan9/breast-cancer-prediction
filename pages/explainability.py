@@ -122,43 +122,95 @@ def render_explainability(full_data, trained_models):
         columns,
     )
 
-    st.subheader("SHAP Waterfall Explanation")
+    st.subheader("SHAP Feature Impact")
 
     st.caption(
-        "Each bar shows how a feature moves the model output "
-        "away from or toward the average model output. "
-        "Red indicates a positive contribution toward Benign; "
-        "blue indicates a negative contribution toward Benign."
+        "Green bars show contributions toward Benign, while "
+        "red bars show contributions toward Malignant."
     )
 
-    shap.plots.waterfall(
-        explanation[0],
-        max_display=15,
-        show=False,
-    )
+    shap_values = explanation[0].values
+    feature_names = explanation[0].feature_names
 
-    figure = plt.gcf()
-    figure.set_size_inches(12, 8)
+    if feature_names is None:
+        feature_names = columns
+
+    top_indices = sorted(
+        range(len(shap_values)),
+        key=lambda i: abs(shap_values[i]),
+        reverse=True,
+    )[:15]
+
+    top_indices.reverse()
+
+    values = [shap_values[i] for i in top_indices]
+    names = [feature_names[i] for i in top_indices]
+
+    colors = [
+        "#2E7D32" if value >= 0 else "#C62828"
+        for value in values
+    ]
+
+    figure, axis = plt.subplots(figsize=(12, 8))
     figure.patch.set_facecolor("#FFFFFF")
-
-    axis = figure.axes[0]
     axis.set_facecolor("#FFFFFF")
-    axis.tick_params(axis="both", labelsize=8)
 
-    for label in axis.get_yticklabels():
-        label.set_fontsize(8)
+    axis.barh(
+        names,
+        values,
+        color=colors,
+        height=0.65,
+        edgecolor="none",
+    )
 
-    for label in axis.get_xticklabels():
-        label.set_fontsize(8)
-    axis.spines["top"].set_visible(False)
-    axis.spines["right"].set_visible(False)
+    axis.axvline(
+        0,
+        color="#64748B",
+        linewidth=1,
+        alpha=0.8,
+    )
 
-    figure.suptitle(
-        "Individual Prediction — SHAP Waterfall",
+    max_value = max(abs(value) for value in values)
+    limit = max_value * 1.30 if max_value > 0 else 1
+
+    axis.set_xlim(-limit, limit)
+
+    for index, value in enumerate(values):
+        offset = limit * 0.015
+
+        axis.text(
+            value + (offset if value >= 0 else -offset),
+            index,
+            f"{value:+.4f}",
+            va="center",
+            ha="left" if value >= 0 else "right",
+            fontsize=9,
+            color="#1E293B",
+        )
+
+    axis.set_title(
+        "Individual Prediction — SHAP Feature Impact",
         fontsize=15,
         fontweight="bold",
         color="#1E293B",
+        pad=18,
     )
+
+    axis.set_xlabel(
+        "SHAP Value",
+        fontsize=10,
+        color="#475569",
+    )
+
+    axis.tick_params(axis="both", labelsize=9)
+    axis.grid(axis="x", linestyle="--", alpha=0.2)
+    axis.set_axisbelow(True)
+
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    axis.spines["left"].set_visible(False)
+
+    figure.tight_layout()
 
     st.pyplot(figure, use_container_width=True)
     plt.close(figure)
